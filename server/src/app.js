@@ -4,10 +4,12 @@ const { env } = require('./config/env');
 const apiRoutes = require('./routes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
-function createApp() {
+function createApp({ simulator = null, hub = null } = {}) {
   const app = express();
 
   app.disable('x-powered-by');
+  app.locals.simulator = simulator;
+  app.locals.hub = hub;
 
   const corsOrigin = env.corsOrigin === '*'
     ? '*'

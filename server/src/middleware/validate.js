@@ -50,8 +50,37 @@ function validateLogin(req) {
   return errors;
 }
 
+const NON_NEGATIVE_INT_REGEX = /^\d+$/;
+const SIMULATE_ACTIONS = ['start', 'stop', 'step', 'status'];
+
+function validateBallsSince(req) {
+  const rawSince = req.query.since;
+  const errors = [];
+
+  if (rawSince !== undefined && rawSince !== '') {
+    if (typeof rawSince !== 'string' || !NON_NEGATIVE_INT_REGEX.test(rawSince.trim())) {
+      errors.push('since must be a non-negative integer');
+    }
+  }
+
+  return errors;
+}
+
+function validateSimulateAction(req) {
+  const action = req.body && req.body.action;
+  const errors = [];
+
+  if (action !== undefined && !SIMULATE_ACTIONS.includes(action)) {
+    errors.push(`action must be one of: ${SIMULATE_ACTIONS.join(', ')}`);
+  }
+
+  return errors;
+}
+
 module.exports = {
   validate,
   validateSignup,
   validateLogin,
+  validateBallsSince,
+  validateSimulateAction,
 };

@@ -18,6 +18,9 @@ const env = {
   adminName: (process.env.ADMIN_NAME || 'Admin').trim(),
   adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
   adminPassword: process.env.ADMIN_PASSWORD || '',
+  simulatorIntervalMs: Math.min(3000, Math.max(200, parsePositiveInt(process.env.SIMULATOR_INTERVAL_MS, 2500))),
+  simulatorOversPerInnings: parsePositiveInt(process.env.SIMULATOR_OVERS_PER_INNINGS, 5),
+  simulatorAutoStart: process.env.SIMULATOR_AUTO_START !== 'false',
 };
 
 function assertRequiredEnv() {
